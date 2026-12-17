@@ -1,0 +1,231 @@
+{
+  "metadata": {
+    "title": "Sistem Pakar Rekomendasi Menu Harian Berdasarkan Kebutuhan & Preferensi",
+    "inference_method": "forward_chaining",
+    "disclaimer": "Rekomendasi ini disusun berdasarkan prinsip gizi seimbang dan preferensi menu harian umum; bukan pengganti diagnosis maupun saran medis tenaga kesehatan."
+  },
+  "facts": [
+    {
+      "id": "F01",
+      "name": "Waktu sarapan pagi",
+      "question": "Apakah Anda sedang menyusun menu untuk waktu sarapan (pagi hari)?"
+    },
+    {
+      "id": "F02",
+      "name": "Waktu makan siang atau malam",
+      "question": "Apakah Anda sedang menyusun menu untuk waktu makan siang atau malam?"
+    },
+    {
+      "id": "F03",
+      "name": "Kebutuhan porsi/energi lebih tinggi",
+      "question": "Apakah Anda membutuhkan porsi makan dengan asupan energi lebih mengenyangkan (misalnya aktivitas padat)?"
+    },
+    {
+      "id": "F04",
+      "name": "Kebutuhan porsi/energi lebih ringan",
+      "question": "Apakah Anda menginginkan porsi makan yang lebih ringan atau tidak terlalu berat?"
+    },
+    {
+      "id": "F05",
+      "name": "Preferensi lauk hewani (ikan/ayam/telur)",
+      "question": "Apakah Anda menyertakan lauk hewani (seperti ikan, ayam, atau telur)?"
+    },
+    {
+      "id": "F06",
+      "name": "Preferensi lauk nabati (tahu/tempe/kacang)",
+      "question": "Apakah Anda menyertakan lauk nabati (seperti tahu, tempe, atau kacang-kacangan)?"
+    },
+    {
+      "id": "F07",
+      "name": "Penyertaan sayur dan buah/serat",
+      "question": "Apakah Anda ingin memastikan ada porsi sayur atau serat nabati dalam menu?"
+    },
+    {
+      "id": "F08",
+      "name": "Preferensi hidangan berkuah/hangat",
+      "question": "Apakah Anda memilih hidangan berkuah atau hangat?"
+    },
+    {
+      "id": "F09",
+      "name": "Preferensi hidangan kering/tumis/panggang",
+      "question": "Apakah Anda memilih hidangan kering, tumis, atau panggang dengan minyak secukupnya?"
+    },
+    {
+      "id": "F10",
+      "name": "Waktu penyiapan singkat",
+      "question": "Apakah Anda membutuhkan menu yang waktu penyajiannya singkat?"
+    }
+  ],
+  "intermediate_conclusions": {
+    "KA01": "Kebutuhan Sarapan Praktis & Seimbang",
+    "KA02": "Kebutuhan Hidangan Utama Berkuah & Berserat",
+    "KA03": "Kebutuhan Hidangan Utama Kering/Tumis Terukur",
+    "KA04": "Kebutuhan Menu Nabati & Sayur Seimbang"
+  },
+  "final_conclusions": {
+    "KE01": {
+      "name": "Nasi / Roti Gandum + Telur Rebus/Orak-Arik + Irisan Buah/Sayur",
+      "advice": "Praktis untuk sarapan pagi, memadukan karbohidrat (serealia utuh/nasi), protein hewani, dan serat."
+    },
+    "KE02": {
+      "name": "Bubur Ayam/Oat Gurih + Sayur & Telur",
+      "advice": "Cocok untuk sarapan pagi yang hangat, berkuah lembut, mudah disiapkan, dan tetap bergizi seimbang."
+    },
+    "KE03": {
+      "name": "Sup Ikan / Ayam Bening + Sayuran (Wortel, Bayam/Sawi) + Nasi",
+      "advice": "Mendukung pola makan berkuah hangat, kaya sayur, dan rendah minyak berlebih; porsi nasi dapat disesuaikan dengan kebutuhan energi."
+    },
+    "KE04": {
+      "name": "Sayur Bening / Kuah Sayur + Tempe/Tahu + Lauk Hewani Porsi Sedang",
+      "advice": "Menyeimbangkan protein hewani dan nabati serta sayur dalam satu hidangan utama berkuah."
+    },
+    "KE05": {
+      "name": "Tumis Tempe & Sayuran (Brokoli/Buncis) + Nasi/Kentang Porsi Sedang",
+      "advice": "Mengutamakan pangan nabati dan sayuran dengan teknik tumis ringan yang lebih terkontrol."
+    },
+    "KE06": {
+      "name": "Ikan/Ayam Panggang atau Kukus + Tumis Sayur + Lalapan/Buah",
+      "advice": "Cocok untuk makan siang/malam dengan teknik panggang/kukus dan sayur cukup; porsi karbohidrat dapat disesuaikan dengan kebutuhan energi."
+    },
+    "KE07": {
+      "name": "Sayur Bening / Sup Tahu & Sayuran + Tempe Kukus/Rebus + Nasi/Kentang",
+      "advice": "Pilihan hidangan berkuah berbasis nabati yang kaya serat, hangat, dan rendah minyak berlebih."
+    },
+    "KE08": {
+      "name": "Ikan/Ayam Panggang atau Kukus + Tahu/Tempe Kukus + Tumis Sayur + Buah",
+      "advice": "Menu lengkap energi tinggi yang memadukan lauk hewani, lauk nabati, serta sayur/buah dengan pengolahan rendah minyak."
+    },
+    "KE09": {
+      "name": "Roti Gandum + Selai Kacang / Tahu Orak-Arik + Irisan Buah",
+      "advice": "Alternatif sarapan praktis berbasis nabati yang memadukan serealia utuh, protein nabati, dan serat buah."
+    }
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "if": ["F01", "F10"],
+      "then": "KA01",
+      "explanation": "Waktu sarapan pagi (F01) dengan kebutuhan penyiapan singkat (F10) mengarah pada sarapan praktis & seimbang.",
+      "source": "Permenkes No. 41 Tahun 2014 (Pedoman Gizi Seimbang)"
+    },
+    {
+      "id": "R02",
+      "if": ["F02", "F08", "F07"],
+      "then": "KA02",
+      "explanation": "Waktu makan siang/malam (F02) dengan hidangan berkuah/hangat (F08) dan penyertaan sayur/serat (F07) membentuk kebutuhan hidangan utama berkuah & berserat.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R03",
+      "if": ["F02", "F09", "F07"],
+      "then": "KA03",
+      "explanation": "Waktu makan siang/malam (F02) dengan pilihan kering/tumis/panggang minyak secukupnya (F09) dan sayur/serat (F07) membentuk kebutuhan hidangan utama kering/tumis terukur.",
+      "source": "Permenkes No. 41 Tahun 2014 (Pedoman Gizi Seimbang); WHO Healthy Diet"
+    },
+    {
+      "id": "R04",
+      "if": ["F06", "F07"],
+      "then": "KA04",
+      "explanation": "Kombinasi lauk nabati (F06) dan sayur/serat (F07) mengarah pada menu nabati & sayur seimbang.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R05",
+      "if": ["KA01", "F05", "F07", "F09"],
+      "then": "KE01",
+      "explanation": "Sarapan praktis (KA01) tipe kering/tumis ringan (F09) dengan lauk hewani (F05) dan sayur/buah (F07) cocok dengan roti gandum/nasi + telur + buah/sayur.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R06",
+      "if": ["KA01", "F08", "F04", "F05", "F07"],
+      "then": "KE02",
+      "explanation": "Sarapan praktis (KA01) yang hangat/berkuah (F08), berporsi ringan (F04), dengan lauk hewani (F05) dan sayur/serat (F07) cocok dengan bubur ayam/oat gurih beserta sayur & telur.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R07",
+      "if": ["KA01", "F06", "F04", "F07", "F09"],
+      "then": "KE09",
+      "explanation": "Sarapan praktis (KA01) tipe kering/tumis (F09) berbasis nabati (F06), porsi ringan (F04), dan berserat (F07) cocok dengan roti gandum + selai kacang/tahu orak-arik + buah.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R08",
+      "if": ["KA02", "F05", "F04"],
+      "then": "KE03",
+      "explanation": "Hidangan berkuah & berserat (KA02) dengan lauk hewani (F05) dan porsi ringan (F04) cocok dengan sup ikan/ayam bening bersayuran.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R09",
+      "if": ["KA02", "F06", "F05"],
+      "then": "KE04",
+      "explanation": "Hidangan berkuah & berserat (KA02) yang memadukan nabati (F06) dan hewani (F05) sesuai dengan sayur berkuah + lauk nabati & hewani porsi sedang.",
+      "source": "Permenkes No. 41 Tahun 2014; Permenkes No. 28 Tahun 2019 (AKG)"
+    },
+    {
+      "id": "R10",
+      "if": ["KA02", "F06", "F04"],
+      "then": "KE07",
+      "explanation": "Hidangan berkuah & berserat (KA02) berbasis nabati (F06) dengan porsi ringan (F04) cocok dengan sayur bening/sup tahu & sayuran + tempe kukus.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R11",
+      "if": ["KA03", "F05", "F03"],
+      "then": "KE06",
+      "explanation": "Hidangan utama kering/tumis terukur (KA03) dengan lauk hewani (F05) dan kebutuhan energi lebih tinggi (F03) cocok dengan ikan/ayam panggang/kukus + sayur/buah.",
+      "source": "Permenkes No. 28 Tahun 2019 (AKG); WHO Healthy Diet"
+    },
+    {
+      "id": "R12",
+      "if": ["KA03", "F06", "F04"],
+      "then": "KE05",
+      "explanation": "Hidangan utama kering/tumis terukur (KA03) dengan lauk nabati (F06) dan porsi ringan (F04) cocok dengan tumis tempe & sayuran porsi sedang.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R13",
+      "if": ["KA03", "F05", "F06", "F03"],
+      "then": "KE08",
+      "explanation": "Kombinasi hidangan utama terukur (KA03), lauk hewani (F05), nabati (F06), dan kebutuhan energi lebih tinggi (F03) cocok dengan menu lengkap panggang/kukus + tahu/tempe + sayur/buah.",
+      "source": "Permenkes No. 28 Tahun 2019 (AKG); Permenkes No. 41 Tahun 2014"
+    },
+    {
+      "id": "R14",
+      "if": ["KA04", "F02", "F03", "F08"],
+      "then": "KE07",
+      "explanation": "Menu nabati & sayur seimbang (KA04) untuk makan siang/malam (F02) berkuah hangat (F08) dengan energi lebih tinggi (F03) cocok dengan sup tahu & sayuran + tempe kukus + nasi/kentang.",
+      "source": "Permenkes No. 28 Tahun 2019 (AKG); Permenkes No. 41 Tahun 2014"
+    },
+    {
+      "id": "R15",
+      "if": ["KA04", "F01", "F03", "F09"],
+      "then": "KE09",
+      "explanation": "Menu nabati & sayur seimbang (KA04) untuk sarapan pagi (F01) tipe kering/tumis ringan (F09) dengan kebutuhan energi lebih tinggi (F03) cocok dengan roti gandum + selai kacang/tahu orak-arik + buah.",
+      "source": "Permenkes No. 28 Tahun 2019 (AKG); WHO Healthy Diet"
+    },
+    {
+      "id": "R16",
+      "if": ["KA02", "F05", "F03"],
+      "then": "KE03",
+      "explanation": "Hidangan berkuah & berserat (KA02) dengan lauk hewani (F05) dan kebutuhan energi lebih tinggi (F03) cocok dengan sup ikan/ayam bening + nasi porsi lebih mengenyangkan.",
+      "source": "Permenkes No. 28 Tahun 2019 (AKG); Permenkes No. 41 Tahun 2014"
+    },
+    {
+      "id": "R17",
+      "if": ["KA03", "F05", "F04"],
+      "then": "KE06",
+      "explanation": "Hidangan utama kering/tumis terukur (KA03) dengan lauk hewani (F05) dan porsi ringan (F04) cocok dengan ikan/ayam panggang/kukus + sayur/buah dengan porsi karbohidrat disesuaikan.",
+      "source": "Permenkes No. 41 Tahun 2014; WHO Healthy Diet"
+    },
+    {
+      "id": "R18",
+      "if": ["KA03", "F06", "F03"],
+      "then": "KE05",
+      "explanation": "Hidangan utama kering/tumis terukur (KA03) berbasis nabati (F06) dengan kebutuhan energi lebih tinggi (F03) cocok dengan tumis tempe & sayuran disertai porsi nasi/kentang yang disesuaikan.",
+      "source": "Permenkes No. 28 Tahun 2019 (AKG); WHO Healthy Diet"
+    }
+  ]
+}
