@@ -33,6 +33,19 @@ def main():
     print("Catatan:", kb.metadata.get("disclaimer", ""))
 
     initial_facts = ask_facts(kb)
+
+    if not initial_facts:
+        print("\n[PERINGATAN]")
+        print("  - Tidak ada fakta yang dipilih. Silakan jalankan ulang dan pilih minimal satu kondisi.")
+        return
+
+    conflict_errors = engine.validate_facts(initial_facts)
+    if conflict_errors:
+        print("\n[PERINGATAN KONFLIK FAKTA]")
+        for err in conflict_errors:
+            print(f"  - {err}")
+        return
+
     working_memory, fired_rules = engine.run(initial_facts)
 
     print("\n=== HASIL INFERENSI ===")
@@ -42,12 +55,12 @@ def main():
 
     intermediate_found = [
         code
-        for code in kb.intermediate_conclusions
+        for code in sorted(kb.intermediate_conclusions.keys())
         if code in working_memory
     ]
     final_found = [
         code
-        for code in kb.final_conclusions
+        for code in sorted(kb.final_conclusions.keys())
         if code in working_memory
     ]
 
