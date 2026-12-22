@@ -1,167 +1,456 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ metadata.get('title', 'Sistem Pakar Menu Harian') }}</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ metadata.get("title", "Sistem Pakar Menu Harian") }}</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success-bg: #ecfdf5;
+      --success-border: #6ee7b7;
+      --success-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --info-bg: #eff6ff;
+      --info-border: #93c5fd;
+      --info-text: #1e40af;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 48px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin: 16px 0 8px;
+    }
+
+    .disclaimer {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      background: #fafafa;
+    }
+
+    .group-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin: 0 0 8px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      cursor: pointer;
+    }
+
+    .option input[type="radio"],
+    .option input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .why-note {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e0e7ff;
+      color: #1e3a8a;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin: 2px 4px 2px 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #1f2937;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .alert {
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+    }
+
+    .alert-warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .alert-info {
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      color: var(--info-text);
+    }
+
+    .menu-card {
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .menu-card strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.98rem;
+    }
+
+    .menu-card p {
+      margin: 0;
+      font-size: 0.9rem;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      background: #fcfcfd;
+    }
+
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+
+    .step-item {
+      border-left: 3px solid var(--primary);
+      padding-left: 12px;
+      margin: 12px 0;
+      font-size: 0.9rem;
+    }
+
+    .rule-item {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .rule-item:last-child {
+      border-bottom: none;
+    }
+
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+
+    ul.compact {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 0.9rem;
+    }
+
+    .summary-stats {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 8px 0 10px;
+    }
+
+    a.ref-link {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a.ref-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body class="bg-light">
-    <div class="container py-5" style="max-width: 780px;">
-        <h1 class="mb-2">🍽️ {{ metadata.get('title', 'Sistem Pakar Menu Harian') }}</h1>
-        {% if metadata.get('disclaimer') %}
-            <p class="text-muted small mb-4">{{ metadata['disclaimer'] }}</p>
-        {% endif %}
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>{{ metadata.get("title", "Sistem Pakar Menu Harian") }}</h1>
+      {% if metadata.get("disclaimer") %}
+        <p class="disclaimer">{{ metadata.get("disclaimer") }}</p>
+      {% endif %}
+    </div>
 
-        {% set fact_dict = {} %}
-        {% for f in facts %}{% set _ = fact_dict.update({f['id']: f}) %}{% endfor %}
+    <div class="card">
+      <h2>Pilih Kebutuhan &amp; Preferensi Anda</h2>
+      <p class="disclaimer" style="margin-bottom: 14px;">
+        Pilih satu opsi pada setiap kelompok utama (agar tidak saling bertentangan), lalu centang preferensi tambahan.
+      </p>
 
-        <div class="card shadow-sm mb-4">
-            <div class="card-body">
-                <h5 class="card-title">Pilih Kebutuhan & Preferensi Anda</h5>
-                <p class="text-muted small mb-4">Sesuaikan pilihan di bawah, lalu klik tombol untuk mencari rekomendasi.</p>
+      <form method="POST" action="/">
+        {% for group in radio_groups %}
+          <div class="group">
+            <p class="group-title">{{ group.title }} ({{ group.ids | join(" / ") }})</p>
 
-                <form method="POST" action="/">
-                    <!-- Grup 1: Waktu Makan (Saling Eksklusif) -->
-                    <fieldset class="mb-4">
-                        <legend class="fs-6 fw-semibold text-primary border-bottom pb-1 mb-2">1. Waktu Makan</legend>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="waktu_makan" value="F01" id="fact_F01" {% if 'F01' in selected_facts %}checked{% endif %}>
-                            <label class="form-check-label" for="fact_F01"><strong>F01</strong> - {{ fact_dict['F01']['question'] }}</label>
-                        </div>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="waktu_makan" value="F02" id="fact_F02" {% if 'F02' in selected_facts %}checked{% endif %}>
-                            <label class="form-check-label" for="fact_F02"><strong>F02</strong> - {{ fact_dict['F02']['question'] }}</label>
-                        </div>
-                    </fieldset>
+            <label class="option">
+              <input
+                type="radio"
+                name="{{ group.name }}"
+                value=""
+                {% if not radio_values[group.name] %}checked{% endif %}
+              />
+              <span>Belum dipilih</span>
+            </label>
 
-                    <!-- Grup 2: Kebutuhan Porsi / Energi (Saling Eksklusif) -->
-                    <fieldset class="mb-4">
-                        <legend class="fs-6 fw-semibold text-primary border-bottom pb-1 mb-2">2. Kebutuhan Porsi & Energi</legend>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="porsi" value="F03" id="fact_F03" {% if 'F03' in selected_facts %}checked{% endif %}>
-                            <label class="form-check-label" for="fact_F03"><strong>F03</strong> - {{ fact_dict['F03']['question'] }}</label>
-                        </div>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="porsi" value="F04" id="fact_F04" {% if 'F04' in selected_facts %}checked{% endif %}>
-                            <label class="form-check-label" for="fact_F04"><strong>F04</strong> - {{ fact_dict['F04']['question'] }}</label>
-                        </div>
-                    </fieldset>
+            {% for fid in group.ids %}
+              {% if fid in fact_map %}
+                {% set fact = fact_map[fid] %}
+                <label class="option">
+                  <input
+                    type="radio"
+                    name="{{ group.name }}"
+                    value="{{ fid }}"
+                    {% if radio_values[group.name] == fid %}checked{% endif %}
+                  />
+                  <span>
+                    <strong>{{ fid }}</strong> - {{ fact.name }}
+                    {% if fact.get("why") %}
+                      <span class="why-note">Alasan (WHY): {{ fact.get("why") }}</span>
+                    {% endif %}
+                  </span>
+                </label>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endfor %}
 
-                    <!-- Grup 3: Preferensi Lauk & Serat (Boleh Pilih Lebih dari Satu) -->
-                    <fieldset class="mb-4">
-                        <legend class="fs-6 fw-semibold text-primary border-bottom pb-1 mb-2">3. Komposisi Lauk & Serat</legend>
-                        {% for fid in ['F05', 'F06', 'F07'] %}
-                            <div class="form-check mb-2">
-                                <input class="form-check-input" type="checkbox" name="facts" value="{{ fid }}" id="fact_{{ fid }}" {% if fid in selected_facts %}checked{% endif %}>
-                                <label class="form-check-label" for="fact_{{ fid }}"><strong>{{ fid }}</strong> - {{ fact_dict[fid]['question'] }}</label>
-                            </div>
-                        {% endfor %}
-                    </fieldset>
-
-                    <!-- Grup 4: Cara Olah & Waktu Penyiapan -->
-                    <fieldset class="mb-4">
-                        <legend class="fs-6 fw-semibold text-primary border-bottom pb-1 mb-2">4. Jenis Hidangan & Waktu Penyiapan</legend>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="jenis_hidangan" value="F08" id="fact_F08" {% if 'F08' in selected_facts %}checked{% endif %}>
-                            <label class="form-check-label" for="fact_F08"><strong>F08</strong> - {{ fact_dict['F08']['question'] }}</label>
-                        </div>
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="radio" name="jenis_hidangan" value="F09" id="fact_F09" {% if 'F09' in selected_facts %}checked{% endif %}>
-                            <label class="form-check-label" for="fact_F09"><strong>F09</strong> - {{ fact_dict['F09']['question'] }}</label>
-                        </div>
-                        <div class="form-check mt-3 mb-2">
-                            <input class="form-check-input" type="checkbox" name="facts" value="F10" id="fact_F10" {% if 'F10' in selected_facts %}checked{% endif %}>
-                            <label class="form-check-label" for="fact_F10"><strong>F10</strong> - {{ fact_dict['F10']['question'] }}</label>
-                        </div>
-                    </fieldset>
-
-                    <div class="d-flex gap-2">
-                        <button type="submit" class="btn btn-primary">Cari Rekomendasi Menu</button>
-                        <a href="/" class="btn btn-outline-secondary">Reset Pilihan</a>
-                    </div>
-                </form>
-            </div>
+        <div class="group">
+          <p class="group-title">4. Preferensi Tambahan</p>
+          {% for fid in checkbox_ids %}
+            {% if fid in fact_map %}
+              {% set fact = fact_map[fid] %}
+              <label class="option">
+                <input
+                  type="checkbox"
+                  name="extra_facts"
+                  value="{{ fid }}"
+                  {% if fid in selected_facts %}checked{% endif %}
+                />
+                <span>
+                  <strong>{{ fid }}</strong> - {{ fact.question }}
+                  {% if fact.get("why") %}
+                    <span class="why-note">Alasan (WHY): {{ fact.get("why") }}</span>
+                  {% endif %}
+                </span>
+              </label>
+            {% endif %}
+          {% endfor %}
         </div>
 
-        {% if errors %}
-            {% for err in errors %}
-                <div class="alert alert-warning">{{ err }}</div>
-            {% endfor %}
-        {% endif %}
-
-        {% if has_submitted and not errors %}
-            <hr class="my-4">
-            <h4 class="mb-3">Hasil Inferensi</h4>
-
-            {% if not fired_rules %}
-                <div class="alert alert-warning">
-                    Belum ada aturan yang terpenuhi. Coba sesuaikan pilihan Anda.
-                </div>
-            {% else %}
-                {% if intermediate_found %}
-                    <p class="fw-bold mb-1">Kesimpulan Antara yang Terbentuk:</p>
-                    <ul class="mb-3">
-                        {% for item in intermediate_found %}
-                            <li><span class="badge bg-primary me-1">{{ item.code }}</span> {{ item.desc }}</li>
-                        {% endfor %}
-                    </ul>
-                {% endif %}
-
-                <p class="fw-bold mb-2">Rekomendasi Menu Harian:</p>
-                {% if final_found %}
-                    {% for item in final_found %}
-                        <div class="alert alert-success">
-                            <span class="badge bg-success me-1">{{ item.code }}</span>
-                            <strong>{{ item.name }}</strong>
-                            <p class="mb-0 mt-2">{{ item.advice }}</p>
-                        </div>
-                    {% endfor %}
-                {% else %}
-                    <div class="alert alert-info">
-                        Baru sampai kesimpulan antara, belum ada rekomendasi menu akhir yang cocok.
-                        Coba tambah pilihan lauk atau porsi.
-                    </div>
-                {% endif %}
-
-                <details class="card mb-3">
-                    <summary class="card-header fw-semibold" style="cursor: pointer;">
-                        Lihat Penjelasan HOW (Jejak Aturan)
-                    </summary>
-                    <div class="card-body">
-                        {% for entry in fired_rules %}
-                            <div class="mb-3 pb-2 border-bottom">
-                                <strong>Langkah {{ entry.step }} | Aturan {{ entry.rule_id }}</strong>
-                                <span class="badge {% if entry.then_type == 'KE' %}bg-success{% else %}bg-primary{% endif %} ms-1">
-                                    {{ entry.then_type }}
-                                </span>
-                                <ul class="mb-0 mt-1">
-                                    <li><strong>IF:</strong> {{ entry.if_str }}</li>
-                                    <li><strong>THEN:</strong> {{ entry.then_str }}</li>
-                                    <li><strong>Alasan:</strong> {{ entry.explanation }}</li>
-                                    <li><strong>Sumber:</strong> {{ entry.source }}</li>
-                                </ul>
-                            </div>
-                        {% endfor %}
-                    </div>
-                </details>
-
-                {% if final_found %}
-                    <details class="card">
-                        <summary class="card-header fw-semibold" style="cursor: pointer;">
-                            Lihat Rincian HOW per Kesimpulan Akhir
-                        </summary>
-                        <div class="card-body">
-                            {% for item in final_found %}
-                                <p class="fw-bold mb-1">Untuk mendapatkan {{ item.desc_code }}:</p>
-                                <pre class="bg-light p-2 rounded border small mb-3" style="white-space: pre-wrap;">{% for line in how_details[item.code] %}{{ line }}
-{% endfor %}</pre>
-                            {% endfor %}
-                        </div>
-                    </details>
-                {% endif %}
-            {% endif %}
-        {% endif %}
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Cari Rekomendasi Menu</button>
+          <a href="/" class="btn btn-secondary">Reset Pilihan</a>
+        </div>
+      </form>
     </div>
+
+    {% if submitted %}
+      <div class="card">
+        <h2>Hasil Inferensi</h2>
+
+        {% if not selected_facts %}
+          <div class="alert alert-warn">
+            Pilih minimal satu kebutuhan atau preferensi terlebih dahulu.
+          </div>
+        {% else %}
+          <div style="margin-bottom: 12px;">
+            <span style="font-size: 0.88rem; color: var(--muted);">Fakta dipilih:</span>
+            {% for fid in selected_sorted %}
+              <span class="badge">{{ fid }}</span>
+            {% endfor %}
+          </div>
+
+          {% if not trace_steps %}
+            <div class="alert alert-warn">
+              Belum ada aturan yang terpenuhi. Coba lengkapi waktu makan, jenis hidangan, sayur/serat, atau sumber lauk.
+            </div>
+          {% else %}
+            {% if intermediate_results %}
+              <h3>Kesimpulan Antara yang Terbentuk</h3>
+              <ul class="compact">
+                {% for item in intermediate_results %}
+                  <li><strong>{{ item.code }}</strong>: {{ item.name }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+
+            <h3>Rekomendasi Menu Harian</h3>
+            {% if final_results %}
+              {% for item in final_results %}
+                <div class="menu-card">
+                  <strong>[{{ item.code }}] {{ item.name }}</strong>
+                  <p>{{ item.advice }}</p>
+                </div>
+              {% endfor %}
+            {% else %}
+              <div class="alert alert-info">
+                Baru sampai kesimpulan antara, belum ada rekomendasi menu akhir yang cocok. Pastikan waktu makan, jenis hidangan, porsi, lauk, dan sayur sudah dipilih.
+              </div>
+            {% endif %}
+
+            <details>
+              <summary>Lihat Penjelasan HOW (Jejak Aturan yang Terpicu)</summary>
+              {% for entry in trace_steps %}
+                <div class="step-item">
+                  <strong>Langkah {{ entry.step }} | Aturan {{ entry.rule_id }}</strong><br />
+                  <span><strong>IF:</strong> {{ entry.if_desc }}</span><br />
+                  <span><strong>THEN:</strong> {{ entry.then_desc }}</span><br />
+                  <span><strong>Alasan:</strong> {{ entry.explanation }}</span><br />
+                  <span><strong>Sumber:</strong> {{ entry.source }}</span>
+                </div>
+              {% endfor %}
+            </details>
+
+            {% if how_per_final %}
+              <details>
+                <summary>Lihat Rincian HOW per Kesimpulan Akhir</summary>
+                {% for block in how_per_final %}
+                  <div style="margin-top: 12px;">
+                    <strong>Untuk mendapatkan {{ block.title }}:</strong>
+                    <ul class="compact">
+                      {% for line in block.lines %}
+                        <li>{{ line[2:] if line.startswith("- ") else line }}</li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endfor %}
+              </details>
+            {% endif %}
+          {% endif %}
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="card">
+      <details>
+        <summary>Lihat Semua Aturan ({{ rules | length }} Rule) &amp; Referensi</summary>
+        <p class="summary-stats">
+          Basis pengetahuan: {{ facts | length }} fakta &middot;
+          {{ total_intermediate }} kesimpulan antara &middot;
+          {{ total_final }} kesimpulan akhir &middot;
+          {{ rules | length }} aturan IF&ndash;THEN
+        </p>
+
+        {% for r in rules %}
+          <div class="rule-item">
+            <strong>{{ r.id }}</strong>:
+            IF <code>{{ r["if"] | join(" AND ") }}</code>
+            &rarr; THEN <code>{{ r.then }}</code><br />
+            <span class="why-note">
+              {{ r.get("explanation", "") }} ({{ r.get("source", "-") }})
+            </span>
+          </div>
+        {% endfor %}
+
+        {% if metadata.get("references") %}
+          <h3>Referensi</h3>
+          <ul class="compact">
+            {% for ref in metadata.get("references") %}
+              <li>
+                <a href="{{ ref.url }}" class="ref-link" target="_blank" rel="noopener noreferrer">
+                  {{ ref.title }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </details>
+    </div>
+  </div>
 </body>
 </html>
